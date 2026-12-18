@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Switching Circuit 4x16 Decoder</string>
+    <string name="title_activity_main">Switching Circuit 4x16 Decoder</string>
+    <string name="package_name">com.parthivatla.switchingcircuit4x16decoder</string>
+    <string name="custom_url_scheme">com.parthivatla.switchingcircuit4x16decoder</string>
+</resources>

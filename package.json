@@ -12,6 +12,7 @@
         "tauri": "tauri"
     },
     "dependencies": {
+        "@capacitor/android": "^9.2.0",
         "@capacitor/core": "^9.2.0",
         "@google/genai": "^2.4.0",
         "@tailwindcss/vite": "^4.3.3",
