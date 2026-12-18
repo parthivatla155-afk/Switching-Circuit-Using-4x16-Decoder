@@ -1,0 +1,6 @@
+{
+  "name": "Switching Circuit Using 4×16 Decoder",
+  "description": "Interactive Digital Logic Design project exploring a 4×16 decoder switching circuit for N1 × N2 ≤ 2, featuring live circuit simulation, truth tables, K-maps, VHDL code viewer, and hardware realization guide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
