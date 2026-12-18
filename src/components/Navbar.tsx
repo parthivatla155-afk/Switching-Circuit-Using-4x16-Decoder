@@ -1,6 +1,6 @@
 import React from 'react';
 import { TabType } from '../types';
-import { Cpu, Table, Code, CircuitBoard, BookOpen, Sparkles } from 'lucide-react';
+import { Cpu, Table, Code, CircuitBoard, BookOpen, Sparkles, HelpCircle } from 'lucide-react';
 
 interface NavbarProps {
   currentTab: TabType;
@@ -14,6 +14,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onTabChange }) => {
     { id: 'vhdl' as TabType, label: 'VHDL Code & Vivado', icon: Code },
     { id: 'hardware' as TabType, label: 'Hardware Realization', icon: CircuitBoard },
     { id: 'report' as TabType, label: 'Project Report Chapters', icon: BookOpen },
+    { id: 'viva' as TabType, label: 'Viva Voce Q&A', icon: HelpCircle },
   ];
 
   return (

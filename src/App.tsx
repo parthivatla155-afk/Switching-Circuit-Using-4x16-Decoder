@@ -6,6 +6,7 @@ import { TruthTableTab } from './components/TruthTableTab';
 import { VhdCodeTab } from './components/VhdCodeTab';
 import { HardwareTab } from './components/HardwareTab';
 import { ReportTab } from './components/ReportTab';
+import { VivaTab } from './components/VivaTab';
 
 export default function App() {
   const [currentTab, setCurrentTab] = useState<TabType>('simulator');
@@ -20,6 +21,7 @@ export default function App() {
         {currentTab === 'vhdl' && <VhdCodeTab />}
         {currentTab === 'hardware' && <HardwareTab />}
         {currentTab === 'report' && <ReportTab />}
+        {currentTab === 'viva' && <VivaTab />}
       </main>
 
       <footer className="bg-slate-900/60 border-t border-slate-800/80 py-6 mt-auto">
