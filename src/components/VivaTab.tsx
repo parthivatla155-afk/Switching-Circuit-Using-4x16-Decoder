@@ -5,7 +5,7 @@ import { HelpCircle, Search, ChevronDown, ChevronUp, Lightbulb, Award, CheckCirc
 export const VivaTab: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchTerm, setSearchTerm] = useState<string>('');
-  const [expandedIds, setExpandedIds] = useState<number[]>([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]); // default all expanded or toggleable
+  const [expandedIds, setExpandedIds] = useState<number[]>(VIVA_QUESTIONS.map(q => q.id));
 
   const categories = ['All', 'Basics', 'Decoder', 'VHDL & Simulation', 'Hardware Realization', 'Calculations'];
 

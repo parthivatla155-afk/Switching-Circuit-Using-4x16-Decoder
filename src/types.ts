@@ -78,6 +78,76 @@ export const VIVA_QUESTIONS: VivaQuestion[] = [
     question: 'What tool was used for compilation and simulation in this project?',
     answer: 'The VHDL source code and testbench were compiled and simulated in Xilinx Vivado 2018.3, utilizing behavioural simulation waveforms and Open Elaborated Design for RTL schematics.',
     tip: 'Mention UG900 / UG937 Vivado documentation guidelines.'
+  },
+  {
+    id: 11,
+    category: 'Decoder',
+    question: 'What is the role of the enable input in a decoder IC?',
+    answer: 'The enable input controls the operation of the decoder. When enable is active (e.g., HIGH in our VHDL model), the decoder functions normally. When disabled, all decoder outputs are forced to 0 regardless of the select inputs, which is also useful for cascading multiple decoders to build larger decoders.',
+    tip: 'Explain cascading decoders using enable pins.'
+  },
+  {
+    id: 12,
+    category: 'Decoder',
+    question: 'How would you modify the circuit if the condition changed from N1 × N2 ≤ 2 to N1 × N2 ≤ 3?',
+    answer: 'Because of the modular decoder architecture, the 4×16 decoder remains completely unchanged. We only need to update the OR gate connections to include the new minterms where the product equals 3 (minterms m7 and m13).',
+    tip: 'Emphasize the primary advantage of decoder-based ROM/combinational design.'
+  },
+  {
+    id: 13,
+    category: 'VHDL & Simulation',
+    question: 'What is the difference between dataflow, structural, and behavioral modeling in VHDL?',
+    answer: 'Dataflow modeling uses concurrent signal assignments (like with-select or when-else) to describe how data flows between signals. Structural modeling uses component instantiation and port maps to wire lower-level blocks together (like schematic entry in text form). Behavioral modeling uses sequential statements (process, if-then, case) inside a process block.',
+    tip: 'Give examples: decoder uses dataflow, top-level circuit uses structural.'
+  },
+  {
+    id: 14,
+    category: 'VHDL & Simulation',
+    question: 'Why are IEEE packages std_logic_1164 and numeric_std included in the VHDL code?',
+    answer: 'std_logic_1164 defines the standard multi-value logic types (like STD_LOGIC and STD_LOGIC_VECTOR) necessary for hardware modeling. numeric_std provides arithmetic functions and type conversions (such as unsigned and to_integer) used extensively in the testbench for expected product calculations.',
+    tip: 'Avoid obsolete packages like std_logic_arith.'
+  },
+  {
+    id: 15,
+    category: 'Basics',
+    question: 'What is propagation delay in combinational logic circuits?',
+    answer: 'Propagation delay is the time elapsed between the application of an input change and the resulting stable change at the output of a logic circuit, caused by charging/discharging capacitances and gate switching times.',
+    tip: 'Mention that decoders have gate delays which accumulate through the OR gate chain.'
+  },
+  {
+    id: 16,
+    category: 'Decoder',
+    question: 'How can this decoder-based method be scaled for two 3-bit or 4-bit numbers?',
+    answer: 'For two 3-bit numbers, the input requires 6 bits (6×64 decoder), and for two 4-bit numbers, 8 bits (8×256 decoder). Since single large decoder ICs may not exist, they are built by cascading smaller decoders (e.g., 4×16 decoders) using their enable inputs.',
+    tip: 'Refer to Chapter 7 (Future Enhancements).'
+  },
+  {
+    id: 17,
+    category: 'Hardware Realization',
+    question: 'What is an XDC file, and why is it needed when deploying to an FPGA like Basys 3?',
+    answer: 'An XDC (Xilinx Design Constraints) file maps the abstract VHDL entity ports (A, B, C, D, F) to the physical pins on the FPGA board (such as specific slide switches and LED pins on the Basys 3 board).',
+    tip: 'Pin assignment is crucial for physical hardware implementation.'
+  },
+  {
+    id: 18,
+    category: 'Hardware Realization',
+    question: 'Explain De Morgan\'s Laws and how they apply to the active-low NAND realization in Appendix A.',
+    answer: 'De Morgan\'s Law states that $\\overline{X + Y} = \\bar{X} \\cdot \\bar{Y}$ and $\\overline{X \\cdot Y} = \\bar{X} + \\bar{Y}$. In our hardware implementation, since the 74LS154 decoder outputs are active-low, combining the 6 zero-minterm outputs ($m_7, m_{10}, m_{11}, m_{13}, m_{14}, m_{15}$) through a 74LS30 NAND gate effectively performs the required logic inversion and ANDing.',
+    tip: 'Demonstrates deep understanding of TTL logic optimization.'
+  },
+  {
+    id: 19,
+    category: 'VHDL & Simulation',
+    question: 'Can a testbench file (tb_switching_circuit.vhd) be synthesized into physical hardware?',
+    answer: 'No. Testbenches are written solely for simulation and verification purposes. They contain non-synthesizable constructs (like `after` delays without hardware equivalents, self-checking assertions, and lack of entity ports) and are ignored during FPGA synthesis.',
+    tip: 'A classic fundamental viva question on simulation vs synthesis.'
+  },
+  {
+    id: 20,
+    category: 'VHDL & Simulation',
+    question: 'How do you interpret the RTL schematic generated by Vivado for this switching circuit?',
+    answer: 'The RTL schematic displays block U1 (the 4×16 decoder) with inputs A, B, C, D connected to select lines. The ten active minterm outputs feed into an OR gate. Because standard FPGAs or synthesis tools build multi-input gates hierarchically, Vivado draws the 10-input OR gate as a chain of nine 2-input LUTs or OR gates.',
+    tip: 'Reference Chapter 5.3 and Figure 5.2 of the report.'
   }
 ];
 
